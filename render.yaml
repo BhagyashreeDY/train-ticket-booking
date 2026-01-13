@@ -21,7 +21,4 @@ services:
     startCommand: ./node_modules/.bin/serve -s dist
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: train-booking-api
-          property: url
+        value: https://train-booking-api.onrender.com
