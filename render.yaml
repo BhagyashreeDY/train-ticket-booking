@@ -12,12 +12,13 @@ services:
       - key: JWT_SECRET
         sync: false
 
-staticSites:
-  - name: train-booking-client
+  - type: web
+    name: train-booking-client
     plan: free
+    env: node
     rootDir: client
-    buildCommand: npm install && npm run build
-    publishPath: dist
+    buildCommand: npm install && npm install serve && npm run build
+    startCommand: ./node_modules/.bin/serve -s dist
     envVars:
       - key: VITE_API_URL
         fromService:
